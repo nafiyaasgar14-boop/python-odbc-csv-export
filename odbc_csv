@@ -1,0 +1,29 @@
+import pyodbc
+import csv
+
+conn = pyodbc.connect(
+    'Driver={ODBC Driver 18 for SQL Server};'
+    'Server=localhost\\SQLEXPRESS;'
+    'Database=StudentDB;'
+    'Trusted_Connection=yes;'
+    'TrustServerCertificate=yes;'
+)
+
+cursor = conn.cursor()
+
+cursor.execute("SELECT * FROM Students")
+
+rows = cursor.fetchall()
+
+print(rows)
+
+file = open("students.csv", "w", newline="")
+
+writer = csv.writer(file)
+
+for row in rows:
+    writer.writerow(row)
+
+file.close()
+
+print("CSV Created")
